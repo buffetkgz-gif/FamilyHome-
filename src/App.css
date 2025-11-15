@@ -1,0 +1,206 @@
+/* Глобальные стили и переменные */
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #e0e0e0; /* Светлый текст для темного фона */
+ 
+  --brand-gradient: linear-gradient(45deg, #2a9d8f, #a1d349);
+  --text-primary: #f5f5f5;
+  --surface-bg: #1e1e1e; /* Фон для карточек и секций */
+  --border-radius: 8px;
+  --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Радужный фон для всей страницы */
+body {
+  /* Набор цветов для красивого градиента */
+  background: linear-gradient(120deg, #0d0d0d, #1a1a1a, #2a9d8f, #1a1a1a, #e76f51, #1a1a1a, #0d0d0d);
+  background-size: 100% 500%; /* Растягиваем фон по высоте */
+  background-attachment: fixed; /* Фиксируем фон */
+  animation: rainbow-scroll 40s ease-in-out infinite; /* Добавляем анимацию */
+}
+
+.page-wrapper {
+  background-color: rgba(10, 10, 10, 0.7); /* Полупрозрачный фон для контента */
+  backdrop-filter: blur(5px); /* Эффект размытия для современности */
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Стили для компонентов */
+.header {
+  color: var(--text-primary);
+  padding: 2rem 0 0;
+  text-align: center;
+}
+
+.header h1 {
+  display: inline-block; /* Заставляем блок h1 быть по ширине текста */
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+/* Та самая салатовая черточка */
+.header h1::after {
+  content: '';
+  display: block;
+  width: 100%; /* Линия будет равна 100% ширины текста */
+  height: 4px;
+  background: var(--brand-gradient);
+  margin-top: 0.75rem;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 0 0 3rem;
+  text-align: center;
+}
+
+.main-content h2 {
+    color: var(--text-primary);
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+.footer {
+  color: rgba(255, 255, 255, 0.7);
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.footer-contact {
+  margin-bottom: 1.5rem;
+}
+
+.footer-contact .address {
+  margin: 0.25rem 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  color: #a1d349;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.social-links a:hover {
+  opacity: 0.8;
+}
+
+/* Стили для кнопок */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px; /* Делаем кнопки круглыми (форма "пилюли") */
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--box-shadow);
+  /* Анимация "парения" */
+  animation: float 6s ease-in-out infinite;
+}
+
+.btn:hover {
+  /* При наведении останавливаем анимацию и приподнимаем кнопку */
+  animation-play-state: paused;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.btn-logo {
+  width: 20px;
+  height: 20px;
+}
+
+/* Добавляем разную задержку анимации для каждой кнопки */
+.btn-2gis { animation-delay: 0s; }
+.btn-google { animation-delay: 1s; }
+.btn-shop { animation-delay: 0.5s; }
+
+.btn-2gis {
+  background-color: #a1d349;
+  color: #222;
+}
+
+.btn-google {
+  background-color: #4285F4;
+  color: white;
+}
+
+.btn-shop {
+  background-color: #e76f51;
+  color: white;
+}
+
+/* Ключевые кадры для анимации парения */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Ключевые кадры для анимации фона */
+@keyframes rainbow-scroll {
+  0% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .main-content h2 {
+    font-size: 1.75rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
