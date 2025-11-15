@@ -57,6 +57,11 @@ body {
   margin-top: 0.75rem;
 }
 
+.cursive-text {
+  font-family: 'Passions Conflict', cursive;
+  font-size: 1.8em; /* Значительно увеличиваем, так как шрифт очень тонкий */
+}
+
 .main-content {
   flex-grow: 1;
   padding: 0 0 3rem;
